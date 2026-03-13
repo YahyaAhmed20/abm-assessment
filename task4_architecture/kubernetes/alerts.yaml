@@ -1,0 +1,27 @@
+# مثال: Prometheus Alert Rules
+groups:
+- name: worker_alerts
+  rules:
+  - alert: WorkerDown
+    expr: up{job="worker"} == 0
+    for: 2m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Worker {{ $labels.instance }} is down"
+      
+  - alert: HighQueueDepth
+    expr: queue_depth > 500
+    for: 5m
+    labels:
+      severity: warning
+    annotations:
+      summary: "Queue depth is high: {{ $value }}"
+      
+  - alert: HighErrorRate
+    expr: rate(errors_total[5m]) / rate(tasks_processed_total[5m]) > 0.1
+    for: 5m
+    labels:
+      severity: critical
+    annotations:
+      summary: "Error rate exceeded 10%"

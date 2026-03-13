@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+ENV/
+
+# VSCode
+.vscode/
+
+# Mac
+.DS_Store
+
+# Logs
+*.log
+
+# Playwright outputs
+videos/
+task2_interception/output/
+task3_scraping/output/
+
+# System design images (لو مش عايز ترفع نسخة كبيرة)
+system_design/*.png
+
+# Kubernetes / secrets
+kubernetes/*.secret
